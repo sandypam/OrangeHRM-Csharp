@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="OrangeHRM/OrangeHRM.csproj" />
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
+  <Project Path="OrangeHRM/Framework.csproj" />
 </Solution>

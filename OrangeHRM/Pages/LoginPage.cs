@@ -1,10 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using OpenQA.Selenium;
+using Framework.Utilities;
 
-namespace OrangeHRM.Pages
+namespace Framework.Pages
 {
-	internal class LoginPage
+	public class LoginPage : BasePage
 	{
+		public LoginPage(IWebDriver driver) : base(driver) { }
+
+		public void Open()
+		{
+			var url = ConfigReader.Read("basic info", "testsiteurl");
+			Driver.Navigate().GoToUrl(url);
+		}
+
+		public void Login(string username, string password)
+		{
+			Type("username_NAME", username);
+			Type("password_NAME", password);
+			Click("loginButton_XPATH");
+		}
+
+		public string Title() => GetText("pageTitle_XPATH");
+
+		public string ErrorMessage() => GetText("invalidLoginMessage_XPATH");
 	}
 }
