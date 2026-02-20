@@ -37,10 +37,16 @@ namespace Framework.Core
 					TestContext.CurrentContext.Test.Name,
 					TestContext.CurrentContext.Result.Message);
 			}
-			else
+			else if (status == TestStatus.Passed)
 			{
 				Log.Logger.Information("TEST PASSED: {TestName}",
 					TestContext.CurrentContext.Test.Name);
+			}
+			else
+			{
+				Log.Logger.Information("TEST FINISHED: {TestName} with status {Status}",
+					TestContext.CurrentContext.Test.Name,
+					status);
 			}
 
 			Driver?.Dispose();
